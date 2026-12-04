@@ -2,33 +2,31 @@ import React, { useCallback, useEffect } from "react";
 import "./App.css";
 import { Button } from "./ui/button";
 
-type Theme = "CNN" | "decathlon" | "figma";
+type Theme = "CNN" | "decathlon" | "figma" | "AiiD";
 
 function App() {
   const [theme, setTheme] = React.useState<Theme>("CNN");
 
   const handleClick = useCallback(() => {
-    setTheme((prevTheme) =>
-      prevTheme === "CNN"
+    const nextTheme: Theme =
+      theme === "CNN"
         ? "decathlon"
-        : prevTheme === "decathlon"
+        : theme === "decathlon"
           ? "figma"
-          : "CNN",
-    );
+          : theme === "figma"
+            ? "AiiD"
+            : "CNN";
+    setTheme(nextTheme);
     const root = document.documentElement;
-    root.setAttribute(
-      "data-theme",
-      theme === "CNN" ? "decathlon" : theme === "decathlon" ? "figma" : "CNN",
-    );
+    root.setAttribute("data-theme", nextTheme);
   }, [theme]);
 
   useEffect(() => {
     const root = document.documentElement;
-    root.setAttribute(
-      "data-theme",
-      theme === "CNN" ? "CNN" : theme === "decathlon" ? "decathlon" : "figma",
-    );
-  }, [theme]);
+    root.setAttribute("data-theme", theme);
+    // intentional, only on first render
+    // oxlint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <div className="app">
@@ -36,8 +34,12 @@ function App() {
         {theme}
       </Button>
       <div className="content">
-        <Button className="brand">botón marca</Button>
-        <Button className="neutral">botón neutral</Button>
+        <Button className="brand" data-text="botón marca">
+          botón marca
+        </Button>
+        <Button className="neutral" data-text="botón neutral">
+          botón neutral
+        </Button>
       </div>
     </div>
   );

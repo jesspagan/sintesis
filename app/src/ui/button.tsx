@@ -24,6 +24,13 @@ export function Button({
       disabled,
       ...props,
     },
-    children,
+    <Content>{children}</Content>,
   );
+}
+
+function Content({
+  children,
+  ...props
+}: React.HtmlHTMLAttributes<HTMLSpanElement>) {
+  return createElement("span", props, children);
 }
