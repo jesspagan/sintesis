@@ -2,7 +2,9 @@ export type TokenTree = { [key: string]: unknown }
 
 const ALIAS_PATTERN = /^\{(.+)\}$/
 
+/** Looks a dot path up in a nested tree, or as a literal key in a flat `{ "a.b.c": value }` map. */
 function resolvePath(path: string, tree: TokenTree): unknown {
+  if (Object.hasOwn(tree, path)) return tree[path]
   return path.split('.').reduce<unknown>((node, key) => {
     return typeof node === 'object' && node !== null ? (node as TokenTree)[key] : undefined
   }, tree)
@@ -32,15 +34,24 @@ function resolveAlias(ref: string, trees: TokenTree[], seen: Set<string>): strin
   throw new Error(`Unresolved token reference: ${ref}`)
 }
 
-const HEX_PATTERN = /^#?([0-9a-fA-F]{6})$/
+const HEX_PATTERN = /^#?([0-9a-fA-F]{6})([0-9a-fA-F]{2})?$/
 
-function hexToRgb(hex: string): [number, number, number] {
+type Rgba = [number, number, number, number]
+
+function hexToRgba(hex: string): Rgba {
   const match = HEX_PATTERN.exec(hex.trim())
   if (!match) {
     throw new Error(`Invalid hex color: ${hex}`)
   }
   const value = parseInt(match[1], 16)
-  return [(value >> 16) & 255, (value >> 8) & 255, value & 255]
+  const alpha = match[2] === undefined ? 1 : parseInt(match[2], 16) / 255
+  return [(value >> 16) & 255, (value >> 8) & 255, value & 255, alpha]
+}
+
+/** Alpha-composites a (possibly translucent) color over an opaque one, per CSS source-over. */
+function composite([r, g, b, alpha]: Rgba, [br, bg, bb]: Rgba): Rgba {
+  const blend = (top: number, bottom: number) => Math.round(top * alpha + bottom * (1 - alpha))
+  return [blend(r, br), blend(g, bg), blend(b, bb), 1]
 }
 
 function srgbChannelToLinear(channel: number): number {
@@ -48,15 +59,32 @@ function srgbChannelToLinear(channel: number): number {
   return normalized <= 0.03928 ? normalized / 12.92 : Math.pow((normalized + 0.055) / 1.055, 2.4)
 }
 
-function relativeLuminance(hex: string): number {
-  const [r, g, b] = hexToRgb(hex).map(srgbChannelToLinear)
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b
+function relativeLuminance([r, g, b]: Rgba): number {
+  const [lr, lg, lb] = [r, g, b].map(srgbChannelToLinear)
+  return 0.2126 * lr + 0.7152 * lg + 0.0722 * lb
 }
 
-/** WCAG 2.x contrast ratio between two sRGB hex colors, per https://www.w3.org/TR/WCAG21/#dfn-contrast-ratio */
-export function contrastRatio(hexA: string, hexB: string): number {
-  const luminanceA = relativeLuminance(hexA)
-  const luminanceB = relativeLuminance(hexB)
+/**
+ * WCAG 2.x contrast ratio between two sRGB hex colors, per https://www.w3.org/TR/WCAG21/#dfn-contrast-ratio.
+ * Accepts `#rrggbbaa`: a translucent foreground is composited over the background, and a
+ * translucent background over `backdrop` (the opaque surface underneath it), which is then required.
+ */
+export function contrastRatio(foregroundHex: string, backgroundHex: string, backdropHex?: string): number {
+  let background = hexToRgba(backgroundHex)
+  if (background[3] < 1) {
+    if (backdropHex === undefined) {
+      throw new Error(`Translucent background ${backgroundHex} needs a backdrop color`)
+    }
+    const backdrop = hexToRgba(backdropHex)
+    if (backdrop[3] < 1) {
+      throw new Error(`Backdrop ${backdropHex} must be opaque`)
+    }
+    background = composite(background, backdrop)
+  }
+  const foreground = composite(hexToRgba(foregroundHex), background)
+
+  const luminanceA = relativeLuminance(foreground)
+  const luminanceB = relativeLuminance(background)
   const [lighter, darker] = luminanceA > luminanceB ? [luminanceA, luminanceB] : [luminanceB, luminanceA]
   return (lighter + 0.05) / (darker + 0.05)
 }
@@ -75,6 +103,10 @@ export type ContrastCheck = {
   background: string
   foreground: string
   required: string
+  /** Opaque surface under a translucent background. */
+  backdrop?: string
+  /** Stricter ratio for high-contrast themes; falls back to `required`. */
+  requiredHighContrast?: string
 }
 
 function isContrastCheck(node: unknown): node is Omit<ContrastCheck, 'path'> {

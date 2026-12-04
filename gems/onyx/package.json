@@ -1,0 +1,40 @@
+{
+  "name": "@sintesis/onyx",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Onyx: a token-layer extension of GitHub Primer",
+  "type": "module",
+  "exports": {
+    "./css/*": "./dist/css/*",
+    "./json/*": "./dist/json/*",
+    "./baseline/*": "./dist/baseline/*",
+    "./blast-radius.json": "./dist/blast-radius.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "node build.ts",
+    "test": "npm run build && vitest run",
+    "typecheck": "tsc"
+  },
+  "peerDependencies": {
+    "@primer/primitives": "^11.10.0"
+  },
+  "devDependencies": {
+    "@primer/primitives": "^11.10.0",
+    "@types/node": "^26.6.11",
+    "color2k": "^2.2.0",
+    "colorjs.io": "^0.6.1",
+    "json5": "^2.2.3",
+    "prettier": "^3.10.2",
+    "style-dictionary": "^5.8.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  }
+}

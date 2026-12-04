@@ -1,0 +1,51 @@
+/**
+ * Onyx overrides of Primer's accent family: Primer in monochrome, where the accent is ink.
+ *
+ * Every value aliases a Primer *semantic* token rather than a base color, so Onyx inherits
+ * Primer's per-theme tuning (high contrast, colorblind, dimmed) instead of restating it.
+ *
+ * Style Dictionary replaces a colliding token whole, so none of Primer's per-theme overrides
+ * for these tokens survive: any per-theme value has to be restated here, under Primer's own
+ * `org.primer.overrides` key. Aliasing semantic tokens keeps that list short.
+ */
+{
+  fgColor: {
+    accent: {
+      $value: '{fgColor.default}',
+      $type: 'color',
+      $description: 'Onyx: accent text and icons are ink, the same as default text',
+    },
+  },
+  bgColor: {
+    accent: {
+      emphasis: {
+        $value: '{fgColor.default}',
+        $type: 'color',
+        $description: 'Onyx: solid ink in light themes; neutral emphasis in dark themes so fgColor.onEmphasis stays legible',
+        $extensions: {
+          // Every dark theme falls back to `dark` (see themes.ts), so one key covers all seven
+          'org.primer.overrides': { dark: '{bgColor.neutral.emphasis}' },
+        },
+      },
+      muted: {
+        $value: '{bgColor.neutral.muted}',
+        $type: 'color',
+        $description: 'Onyx: subtle accent fills use the neutral muted fill',
+      },
+    },
+  },
+  borderColor: {
+    accent: {
+      emphasis: {
+        $value: '{fgColor.default}',
+        $type: 'color',
+        $description: 'Onyx: ink borders; also drives focus.outline-color, so focus rings are ink',
+      },
+      muted: {
+        $value: '{borderColor.emphasis}',
+        $type: 'color',
+        $description: 'Onyx: subtle accent borders use the neutral emphasis border',
+        },
+    },
+  },
+}

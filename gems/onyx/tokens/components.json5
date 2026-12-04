@@ -1,0 +1,157 @@
+/**
+ * Primer component tokens that play the accent role but set their own blue values instead of
+ * aliasing fgColor/bgColor.accent, so the accent overrides don't reach them. Found by scanning
+ * every theme's resolved output for blue hues and keeping the interactive accent uses (not
+ * data-vis, labels, syntax, or colorblind "success", which are blue on purpose).
+ *
+ * Per-theme keys: every dark theme falls back to `dark`; the light high-contrast keys are
+ * listed one by one because their fallback is `light` (see themes.ts).
+ */
+{
+  button: {
+    outline: {
+      fgColor: {
+        rest: {
+          $value: '{fgColor.accent}',
+          $type: 'color',
+          $description: 'Onyx: outline button text is ink',
+        },
+        hover: {
+          $value: '{fgColor.onEmphasis}',
+          $type: 'color',
+          $description: 'Onyx: light themes fill on hover (bgColor.accent.emphasis); dark themes keep ink text on the control hover fill',
+          $extensions: { 'org.primer.overrides': { dark: '{fgColor.accent}' } },
+        },
+        disabled: {
+          $value: '{fgColor.accent}',
+          $type: 'color',
+          alpha: 0.5,
+          $description: "Onyx: half-strength ink; Primer's dark-dimmed override here is a literal blue",
+        },
+      },
+      bgColor: {
+        active: {
+          $value: '{fgColor.muted}',
+          $type: 'color',
+          $description: 'Onyx: pressed outline button, a softer ink than hover',
+          $extensions: { 'org.primer.overrides': { dark: '{control.bgColor.active}' } },
+        },
+      },
+      borderColor: {
+        hover: {
+          $value: '{button.primary.borderColor.hover}',
+          $type: 'color',
+          $description: 'Onyx: as Primer, but ink instead of blue in light high-contrast themes',
+          $extensions: {
+            'org.primer.overrides': {
+              dark: '{button.default.borderColor.hover}',
+              'light-high-contrast': '{borderColor.accent.emphasis}',
+              'light-protanopia-deuteranopia-high-contrast': '{borderColor.accent.emphasis}',
+              'light-tritanopia-high-contrast': '{borderColor.accent.emphasis}',
+            },
+          },
+        },
+      },
+    },
+  },
+  buttonCounter: {
+    outline: {
+      bgColor: {
+        rest: {
+          $value: '{bgColor.neutral.muted}',
+          $type: 'color',
+          $description: 'Onyx: counter inside an outline button',
+        },
+        hover: {
+          $value: '{bgColor.neutral.muted}',
+          $type: 'color',
+          $description: 'Onyx: counter inside a hovered outline button',
+        },
+      },
+      fgColor: {
+        rest: {
+          $value: '{fgColor.accent}',
+          $type: 'color',
+          $description: 'Onyx: counter text is ink',
+        },
+        hover: {
+          $value: '{fgColor.onEmphasis}',
+          $type: 'color',
+          $description: 'Onyx: matches button.outline.fgColor.hover',
+          $extensions: { 'org.primer.overrides': { dark: '{fgColor.accent}' } },
+        },
+      },
+    },
+  },
+  reactionButton: {
+    selected: {
+      bgColor: {
+        rest: {
+          $value: '{bgColor.accent.muted}',
+          $type: 'color',
+          $description: 'Onyx: selected reaction uses the neutral accent fill',
+        },
+        hover: {
+          $value: '{control.bgColor.hover}',
+          $type: 'color',
+          $description: 'Onyx: selected reaction on hover',
+        },
+      },
+      fgColor: {
+        hover: {
+          $value: '{fgColor.accent}',
+          $type: 'color',
+          $description: 'Onyx: selected reaction text on hover is ink',
+        },
+      },
+    },
+  },
+  progressBar: {
+    bgColor: {
+      accent: {
+        $value: '{fgColor.default}',
+        $type: 'color',
+        $description: 'Onyx: ink fill. Dark high-contrast themes invert the track (bgColor.inverse), so the fill is a gray that stands out against both the track and the page',
+        $extensions: {
+          'org.primer.overrides': {
+            'dark-high-contrast': '{bgColor.neutral.emphasis}',
+            'dark-dimmed-high-contrast': '{bgColor.neutral.emphasis}',
+            'dark-protanopia-deuteranopia-high-contrast': '{bgColor.neutral.emphasis}',
+            'dark-tritanopia-high-contrast': '{bgColor.neutral.emphasis}',
+          },
+        },
+      },
+    },
+  },
+  selectMenu: {
+    bgColor: {
+      active: {
+        $value: '{bgColor.neutral.muted}',
+        $type: 'color',
+        $description: 'Onyx: active select-menu item',
+      },
+    },
+  },
+  diffBlob: {
+    hunkNum: {
+      bgColor: {
+        rest: {
+          $value: '{bgColor.neutral.muted}',
+          $type: 'color',
+          $description: "Onyx: hunk line numbers are neutral, as in Primer's own colorblind themes",
+        },
+      },
+    },
+  },
+  treeViewItem: {
+    leadingVisual: {
+      iconColor: {
+        rest: {
+          $value: '{fgColor.muted}',
+          $type: 'color',
+          $description: 'Onyx: tree view icons (e.g. folders) are muted ink, as Primer already does in dark themes',
+        },
+      },
+    },
+  },
+}

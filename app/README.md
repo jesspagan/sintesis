@@ -12,6 +12,8 @@ Run it locally with one command:
 
 This installs dependencies (only if `node_modules` isn't already there) and starts the dev server. It'll print a local URL (typically `http://localhost:5173`) — open that in your browser.
 
+The same server also serves the [Onyx](../gems/onyx/README.md) demo at `/onyx.html` (add `?theme=dark-dimmed&onyx=off` to pick a starting view). `run.sh` builds Onyx first if needed; after changing Onyx's tokens, rebuild it with `npm --prefix ../gems/onyx run build`.
+
 Equivalent manual steps, if you'd rather run them yourself:
 
 ```sh

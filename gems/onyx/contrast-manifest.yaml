@@ -1,0 +1,93 @@
+# Contrast pairs Onyx must meet in every Primer theme. Each leaf is a check; nesting is free.
+# - required: WCAG 2.2 minimum (1.4.3 text 4.5:1, 1.4.11 non-text 3:1)
+# - requiredHighContrast: stricter ratio for *-high-contrast themes (1.4.6 enhanced text 7:1)
+# - backdrop: the opaque surface under a translucent background
+accent:
+  text:
+    background: '{bgColor.default}'
+    foreground: '{fgColor.accent}'
+    required: '4.5:1'
+    requiredHighContrast: '7:1'
+  text-on-muted:
+    background: '{bgColor.accent.muted}'
+    backdrop: '{bgColor.default}'
+    foreground: '{fgColor.accent}'
+    required: '4.5:1'
+    requiredHighContrast: '7:1'
+  text-on-emphasis:
+    background: '{bgColor.accent.emphasis}'
+    foreground: '{fgColor.onEmphasis}'
+    required: '4.5:1'
+    requiredHighContrast: '7:1'
+  link:
+    background: '{bgColor.default}'
+    foreground: '{fgColor.link}'
+    required: '4.5:1'
+    requiredHighContrast: '7:1'
+checked-control:
+  fill:
+    background: '{bgColor.default}'
+    foreground: '{control.checked.bgColor.rest}'
+    required: '3:1'
+  fill-hover:
+    background: '{bgColor.default}'
+    foreground: '{control.checked.bgColor.hover}'
+    required: '3:1'
+  mark:
+    background: '{control.checked.bgColor.rest}'
+    foreground: '{control.checked.fgColor.rest}'
+    required: '3:1'
+  mark-hover:
+    background: '{control.checked.bgColor.hover}'
+    foreground: '{control.checked.fgColor.rest}'
+    required: '3:1'
+# Outline buttons sit on the default button fill: Primer's own button.outline.bgColor.rest
+# resolves to near-white in dark themes (#f0f6fc), under which even Primer's blue is ~3:1.
+outline-button:
+  text:
+    background: '{button.default.bgColor.rest}'
+    foreground: '{button.outline.fgColor.rest}'
+    required: '4.5:1'
+    requiredHighContrast: '7:1'
+  text-hover:
+    background: '{button.outline.bgColor.hover}'
+    foreground: '{button.outline.fgColor.hover}'
+    required: '4.5:1'
+    requiredHighContrast: '7:1'
+  text-active:
+    background: '{button.outline.bgColor.active}'
+    foreground: '{button.outline.fgColor.active}'
+    required: '4.5:1'
+  counter:
+    background: '{buttonCounter.outline.bgColor.rest}'
+    backdrop: '{button.default.bgColor.rest}'
+    foreground: '{buttonCounter.outline.fgColor.rest}'
+    required: '4.5:1'
+progress:
+  fill-on-track:
+    background: '{progressBar.track.bgColor}'
+    backdrop: '{bgColor.default}'
+    foreground: '{progressBar.bgColor.accent}'
+    required: '3:1'
+focus:
+  ring:
+    background: '{bgColor.default}'
+    foreground: '{focus.outline-color}'
+    required: '3:1'
+selection:
+  text:
+    background: '{selection.bgColor}'
+    backdrop: '{bgColor.default}'
+    foreground: '{fgColor.default}'
+    required: '4.5:1'
+    requiredHighContrast: '7:1'
+stone:
+  text:
+    background: '{onyx.bgColor.stone}'
+    foreground: '{onyx.fgColor.onStone}'
+    required: '4.5:1'
+    requiredHighContrast: '7:1'
+  vein:
+    background: '{onyx.bgColor.stone}'
+    foreground: '{onyx.borderColor.vein}'
+    required: '3:1'

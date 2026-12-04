@@ -1,0 +1,64 @@
+/**
+ * Onyx checked controls (checkboxes, radios, toggles): an ink fill with a page-colored mark,
+ * which inverts on its own in dark themes because it aliases fgColor/bgColor.default.
+ *
+ * Overriding only bgColor.accent.emphasis isn't enough here: Primer sets the hover and active
+ * fills, and the high-contrast borders, as their own blue values rather than aliases, so they'd
+ * stay blue. `onyx-invariants.test.ts` fails on any chromatic accent-role token left behind.
+ */
+{
+  control: {
+    checked: {
+      bgColor: {
+        rest: {
+          $value: '{fgColor.default}',
+          $type: 'color',
+          $description: 'Onyx: checked fill is ink in light themes, near-white in dark',
+        },
+        hover: {
+          $value: '{fgColor.muted}',
+          $type: 'color',
+          $description: 'Onyx: checked fill on hover, one step softer than rest',
+        },
+        active: {
+          $value: '{fgColor.muted}',
+          $type: 'color',
+          $description: 'Onyx: checked fill while pressed',
+        },
+      },
+      fgColor: {
+        rest: {
+          $value: '{bgColor.default}',
+          $type: 'color',
+          $description: 'Onyx: check mark takes the page color, so it inverts with the fill',
+        },
+      },
+      borderColor: {
+        rest: {
+          $value: '{control.checked.bgColor.rest}',
+          $type: 'color',
+          $description: 'Onyx: border matches the fill in every theme, including high contrast',
+        },
+        hover: {
+          $value: '{control.checked.bgColor.hover}',
+          $type: 'color',
+          $description: 'Onyx: border matches the hover fill',
+        },
+        active: {
+          $value: '{control.checked.bgColor.active}',
+          $type: 'color',
+          $description: 'Onyx: border matches the active fill',
+        },
+      },
+    },
+  },
+  codeMirror: {
+    selection: {
+      bgColor: {
+        $value: '{selection.bgColor}',
+        $type: 'color',
+        $description: 'Onyx: editor selection matches page selection (Primer uses blue in high contrast)',
+      },
+    },
+  },
+}
