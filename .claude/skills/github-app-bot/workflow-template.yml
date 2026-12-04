@@ -1,0 +1,78 @@
+name: <BOT>
+
+# Cloud coding agent. Mention @<BOT> on an issue or PR, or add the
+# `<BOT>` label to an issue, and it runs Claude Code as <BOT>[bot].
+#
+# Placeholders (replace all before committing):
+#   <BOT>          app slug, e.g. sintesis-leaf
+#   <OWNER>        GitHub login allowed to summon the bot
+#   <VAR_PREFIX>   prefix for the app's variable/secret, e.g. LEAF
+#   <BOT_USER_ID>  numeric user ID from: gh api "/users/<BOT>%5Bbot%5D" --jq .id
+#   <BRANCH_PREFIX> branch prefix matching repo convention, e.g. feat/
+
+on:
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+  pull_request_review:
+    types: [submitted]
+  issues:
+    types: [opened, labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  id-token: write
+  actions: read
+
+jobs:
+  bot:
+    # Only the repo owner can summon the bot: on a public repo anyone else
+    # could otherwise spend the subscription quota or push code.
+    if: |
+      github.actor == '<OWNER>' && (
+        (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@<BOT>')) ||
+        (github.event_name == 'pull_request_review_comment' && contains(github.event.comment.body, '@<BOT>')) ||
+        (github.event_name == 'pull_request_review' && contains(github.event.review.body, '@<BOT>')) ||
+        (github.event_name == 'issues' && (
+          contains(github.event.issue.body, '@<BOT>') ||
+          contains(github.event.issue.title, '@<BOT>') ||
+          github.event.label.name == '<BOT>'))
+      )
+    # Job-level so events rejected by the `if:` never enter the queue and
+    # displace a pending owner request.
+    concurrency:
+      group: <BOT>-${{ github.event.issue.number || github.event.pull_request.number }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Mint <BOT> installation token
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.<VAR_PREFIX>_CLIENT_ID }}
+          private-key: ${{ secrets.<VAR_PREFIX>_APP_PRIVATE_KEY }}
+
+      - uses: actions/checkout@v7
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          fetch-depth: 0
+
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ steps.app-token.outputs.token }}
+          trigger_phrase: "@<BOT>"
+          label_trigger: "<BOT>"
+          # Commit as the app's bot user (numeric user ID, not client/installation ID).
+          bot_name: "<BOT>[bot]"
+          bot_id: "<BOT_USER_ID>"
+          # Default is `claude/`; match the repo's branch naming convention instead.
+          branch_prefix: "<BRANCH_PREFIX>"
+          claude_args: |
+            --model claude-opus-5-5
+            --max-turns 30
+            --allowedTools "Bash(git:*),Bash(gh:*),Bash(npm:*),Bash(npx:*),Edit,Write,Read,Glob,Grep"
