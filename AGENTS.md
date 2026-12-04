@@ -32,3 +32,4 @@ The `sintesis-leaf[bot]` GitHub App runs Claude Code from [`.github/workflows/si
 - Never commit to `main`; branch as `type/description` (`feat/`, `fix/`, `chore/`…) and open a PR.
 - Batch review-comment fixes into one commit, per the PR section above.
 - Leave merging to the owner.
+- "leafy" is the owner's nickname for this bot; that name was taken, so always write `sintesis-leaf`, never "leafy".
