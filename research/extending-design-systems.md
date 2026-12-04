@@ -19,9 +19,9 @@ The cost: the preset imports packages its npm release lists only as devDependenc
 
 ## 2. Reconstruct the theme matrix, then prove it
 
-A base system's npm package may ship the token sources but not the build config that says which files and override keys make up each theme. Primer's doesn't. Mirroring it by guesswork was wrong for 5 of 14 themes. For example, high-contrast colorblind themes fall back to the plain theme rather than to high contrast, and `dark-dimmed-high-contrast` doesn't layer the high-contrast base at all.
+A base system's npm package may ship the token sources but not the build config that says which files and override keys make up each theme. Primer's doesn't, and the file names mislead. High-contrast colorblind themes fall back to the plain theme rather than to high contrast, and `dark-dimmed-high-contrast` doesn't layer the high-contrast base at all. Onyx's reconstruction is in `gems/onyx/themes.ts`, with these cases called out.
 
-What worked was building each candidate layering and **diffing it against the base's published resolved output** (`dist/docs/functional/themes/*.json`), then keeping the combination with zero drift. Keep that diff as a test. It is the only thing that notices when a base upgrade changes how themes compose.
+What works is building each candidate layering and **diffing it against the base's published resolved output** (`dist/docs/functional/themes/*.json`), then keeping the combination with zero drift. Keep that diff as a test (in Onyx, `primer-parity.test.ts`). It is the only thing that notices when a base upgrade changes how themes compose.
 
 ## 3. Overrides replace; aliases inherit
 
@@ -55,4 +55,11 @@ Two practical requirements:
 
 The extension's CSS holds values resolved against one base version, so declare the base as a **peer dependency** in that version's range, and have consumers load the base's theme CSS first. Reuse the base's selectors (`data-color-mode`, `data-*-theme`) so the extension switches with the base's own theme switching.
 
-**Confidence notes:** the Style Dictionary replace-not-merge behavior and the theme-layering facts were established by experiment against the versions named above, not from documentation. Re-check them on major upgrades; the parity test in `gems/onyx` does this automatically for the layering.
+**Confidence notes:** the Style Dictionary replace-not-merge behavior and the theme layering come from running the versions named above, not from their documentation. Both can be re-checked with `npm test` in `gems/onyx`. The parity test fails if `themes.ts` drifts from Primer's published output. The monochrome invariant fails if a replaced token kept Primer's per-theme map: `fgColor.accent` would resolve to Primer's blue in dark high contrast. Re-run both on any major upgrade of either package.
+
+## Sources
+
+- [`@primer/primitives` on npm](https://www.npmjs.com/package/@primer/primitives) (11.10.0) / [GitHub](https://github.com/primer/primitives): token sources in `src/tokens/`, the build preset and platforms in `dist/build/`, resolved per-theme output in `dist/docs/functional/themes/` and `dist/css/functional/themes/`
+- [Style Dictionary](https://styledictionary.com/) (5.8.0) / [GitHub](https://github.com/style-dictionary/style-dictionary): `include`/`source` configuration and preprocessors
+- [WCAG 2.2](https://www.w3.org/TR/WCAG22/): success criteria 1.4.3 (contrast, minimum), 1.4.6 (contrast, enhanced) and 1.4.11 (non-text contrast), and the [contrast ratio definition](https://www.w3.org/TR/WCAG22/#dfn-contrast-ratio)
+- [`gems/onyx/`](../gems/onyx/README.md) in this repo: the build, tokens and tests these findings come from

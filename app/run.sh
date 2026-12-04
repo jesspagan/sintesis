@@ -2,13 +2,14 @@
 set -e
 cd "$(dirname "$0")"
 
-if [ ! -d node_modules ]; then
-  npm install
+# Fail before installing anything: the Onyx demo's build needs Node >= 22.18 (see README)
+if ! node -e 'const [a, b] = process.versions.node.split(".").map(Number); process.exit(a > 22 || (a === 22 && b >= 18) ? 0 : 1)'; then
+  echo "This app needs Node >= 22.18; found $(node --version)." >&2
+  exit 1
 fi
 
-# The Onyx demo (onyx.html) reads the gem's build output, which isn't committed
-if [ ! -d ../gems/onyx/dist ]; then
-  (cd ../gems/onyx && npm install && npm run build)
+if [ ! -d node_modules ]; then
+  npm install
 fi
 
 npm run dev

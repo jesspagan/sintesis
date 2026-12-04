@@ -2,7 +2,7 @@
 
 ## Getting started
 
-Requires Node.js `^20.19.0 || >=22.12.0` (Vite's minimum).
+Requires Node.js `>=22.18`: the [Onyx](../gems/onyx/README.md) demo's build runs TypeScript directly, which needs Node's built-in type stripping. (Vite alone would accept `^20.19.0 || >=22.12.0`.)
 
 Run it locally with one command:
 
@@ -12,7 +12,7 @@ Run it locally with one command:
 
 This installs dependencies (only if `node_modules` isn't already there) and starts the dev server. It'll print a local URL (typically `http://localhost:5173`) — open that in your browser.
 
-The same server also serves the [Onyx](../gems/onyx/README.md) demo at `/onyx.html` (add `?theme=dark-dimmed&onyx=off` to pick a starting view). `run.sh` builds Onyx first if needed; after changing Onyx's tokens, rebuild it with `npm --prefix ../gems/onyx run build`.
+The same server also serves the Onyx demo at `/onyx.html` (add `?theme=dark-dimmed&onyx=off` to pick a starting view). `npm run dev` and `npm run build` first rebuild Onyx (`npm run onyx:prepare`, about 3 s), installing its dependencies the first time; restart the dev server to pick up token edits.
 
 Equivalent manual steps, if you'd rather run them yourself:
 

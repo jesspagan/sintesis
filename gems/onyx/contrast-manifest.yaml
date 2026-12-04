@@ -58,11 +58,13 @@ outline-button:
     background: '{button.outline.bgColor.active}'
     foreground: '{button.outline.fgColor.active}'
     required: '4.5:1'
+    requiredHighContrast: '7:1'
   counter:
     background: '{buttonCounter.outline.bgColor.rest}'
     backdrop: '{button.default.bgColor.rest}'
     foreground: '{buttonCounter.outline.fgColor.rest}'
     required: '4.5:1'
+    requiredHighContrast: '7:1'
 progress:
   fill-on-track:
     background: '{progressBar.track.bgColor}'

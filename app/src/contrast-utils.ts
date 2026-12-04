@@ -126,6 +126,13 @@ function isContrastCheck(node: unknown): node is Omit<ContrastCheck, 'path'> {
  */
 export function collectContrastChecks(manifest: TokenTree, path: string[] = []): ContrastCheck[] {
   if (isContrastCheck(manifest)) {
+    // Optional fields are checked here, not in isContrastCheck, so a typo such as an
+    // unquoted `requiredHighContrast: 7` names the entry instead of failing later
+    for (const field of ['backdrop', 'requiredHighContrast'] as const) {
+      if (manifest[field] !== undefined && typeof manifest[field] !== 'string') {
+        throw new Error(`Contrast check ${path.join('.')}: ${field} must be a string, got ${JSON.stringify(manifest[field])}`)
+      }
+    }
     return [{ ...manifest, path: path.join('.') }]
   }
   return Object.entries(manifest).flatMap(([key, value]) =>

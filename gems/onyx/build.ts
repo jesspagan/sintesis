@@ -19,10 +19,14 @@
  *   alpha-adjusted ones (e.g. `selection.bgColor`) to hex, which wouldn't, so both are re-emitted.
  */
 import { writeFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { PrimerStyleDictionary } from '@primer/primitives/dist/build/primerStyleDictionary.js'
 import { css } from '@primer/primitives/dist/build/platforms/index.js'
 import type { PlatformConfig, TransformedToken } from 'style-dictionary/types'
 import { themes, type Theme } from './themes.ts'
+
+// Every path below is relative to this package, wherever the build is started from
+process.chdir(fileURLToPath(new URL('.', import.meta.url)))
 
 const PRIMER = 'node_modules/@primer/primitives/src/tokens'
 const log = { warnings: 'disabled', verbosity: 'silent' } as const
