@@ -125,12 +125,15 @@ jobs:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
           PR: ${{ github.event.pull_request.number }}
         run: |
-          open=$(gh api graphql -F owner="${GITHUB_REPOSITORY%/*}" -F name="${GITHUB_REPOSITORY#*/}" -F pr="$PR" -f query='
-            query($owner:String!,$name:String!,$pr:Int!){repository(owner:$owner,name:$name){pullRequest(number:$pr){
-              reviewThreads(first:100){nodes{isResolved isOutdated comments(first:1){nodes{author{login}}}}}}}}' \
+          # --paginate emits one count per page of threads; awk sums them.
+          open=$(gh api graphql --paginate -F owner="${GITHUB_REPOSITORY%/*}" -F name="${GITHUB_REPOSITORY#*/}" -F pr="$PR" -f query='
+            query($owner:String!,$name:String!,$pr:Int!,$endCursor:String){repository(owner:$owner,name:$name){pullRequest(number:$pr){
+              reviewThreads(first:100,after:$endCursor){pageInfo{hasNextPage endCursor}
+                nodes{isResolved isOutdated comments(first:1){nodes{author{login}}}}}}}}' \
             --jq '[.data.repository.pullRequest.reviewThreads.nodes[]
                    | select(.isResolved | not) | select(.isOutdated | not)
-                   | select(.comments.nodes[0].author.login == "copilot-pull-request-reviewer")] | length')
+                   | select(.comments.nodes[0].author.login == "copilot-pull-request-reviewer")] | length' |
+            awk '{ s += $1 } END { print s + 0 }')
           rounds=$(gh pr view "$PR" -R "$GITHUB_REPOSITORY" --json commits \
             --jq '[.commits[].messageHeadline | select(startswith("fix: address Copilot review"))] | length')
           echo "open=$open rounds=$rounds"
@@ -152,10 +155,15 @@ jobs:
           ref: ${{ github.event.pull_request.head.ref }}
           fetch-depth: 0
 
+      # Read the instructions from the default branch: a PR branch that
+      # predates them would not have the files.
       - name: Stage leafy persona and steward instructions
         if: steps.pre.outputs.run == 'true'
+        env:
+          BASE: origin/${{ github.event.repository.default_branch }}
         run: |
-          cat .github/sintesis-leaf/persona.md .github/sintesis-leaf/steward.md > "$RUNNER_TEMP/leafy-steward.md"
+          git show "$BASE:.github/sintesis-leaf/persona.md" > "$RUNNER_TEMP/leafy-steward.md"
+          git show "$BASE:.github/sintesis-leaf/steward.md" >> "$RUNNER_TEMP/leafy-steward.md"
 
       - uses: anthropics/claude-code-action@v1
         if: steps.pre.outputs.run == 'true'
@@ -164,6 +172,9 @@ jobs:
           github_token: ${{ steps.app-token.outputs.token }}
           bot_name: "sintesis-leaf[bot]"
           bot_id: "364524095"
+          # The action rejects bot-triggered runs unless the bot is allowed;
+          # every steward run is triggered by Copilot's review.
+          allowed_bots: "copilot-pull-request-reviewer"
           prompt: |
             Follow the steward instructions in your system prompt for
             ${{ github.repository }} PR #${{ github.event.pull_request.number }}

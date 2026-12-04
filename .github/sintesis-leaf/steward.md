@@ -5,9 +5,10 @@ Copilot just reviewed this PR. Work through every open Copilot thread in one pas
 ## 1. List the open threads
 
 ```sh
-gh api graphql -F owner=OWNER -F name=REPO -F pr=NUMBER -f query='
-  query($owner:String!,$name:String!,$pr:Int!){repository(owner:$owner,name:$name){pullRequest(number:$pr){
-    reviewThreads(first:100){nodes{id isResolved isOutdated path line
+gh api graphql --paginate -F owner=OWNER -F name=REPO -F pr=NUMBER -f query='
+  query($owner:String!,$name:String!,$pr:Int!,$endCursor:String){repository(owner:$owner,name:$name){pullRequest(number:$pr){
+    reviewThreads(first:100,after:$endCursor){pageInfo{hasNextPage endCursor}
+      nodes{id isResolved isOutdated path line
       comments(first:20){nodes{databaseId author{login} body}}}}}}}'
 ```
 
