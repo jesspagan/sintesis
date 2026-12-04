@@ -14,11 +14,12 @@ const checks = collectContrastChecks(manifest as TokenTree);
 const cases = checks.flatMap((check) => Object.entries(themes).map(([themeName, semantics]) => ({ ...check, themeName, semantics })));
 
 describe('contrast checks', () => {
-  it.each(cases)('$path meets the required contrast ratio in the $themeName theme', ({ background, foreground, required, semantics }) => {
+  it.each(cases)('$path meets the required contrast ratio in the $themeName theme', ({ background, foreground, backdrop, required, semantics }) => {
     const backgroundColor = resolveToken(background, semantics, primitives);
     const foregroundColor = resolveToken(foreground, semantics, primitives);
+    const backdropColor = backdrop === undefined ? undefined : resolveToken(backdrop, semantics, primitives);
 
-    const ratio = contrastRatio(backgroundColor, foregroundColor);
+    const ratio = contrastRatio(foregroundColor, backgroundColor, backdropColor);
 
     expect(ratio).toBeGreaterThanOrEqual(parseRequiredRatio(required));
   });

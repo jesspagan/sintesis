@@ -1,0 +1,30 @@
+/**
+ * Tokens Primer doesn't have, namespaced `onyx.*` so they can't collide with a future
+ * Primer token. "Stone" is a deep black surface in every theme; "vein" is the pale band
+ * running through it.
+ */
+{
+  onyx: {
+    bgColor: {
+      stone: {
+        $value: '{base.color.black}',
+        $type: 'color',
+        $description: 'Deep black surface for hero bands and feature panels, in every theme',
+      },
+    },
+    fgColor: {
+      onStone: {
+        $value: '{base.color.white}',
+        $type: 'color',
+        $description: 'Text and icons on onyx.bgColor.stone',
+      },
+    },
+    borderColor: {
+      vein: {
+        $value: '{base.color.neutral.8}',
+        $type: 'color',
+        $description: 'Decorative rule or divider on onyx.bgColor.stone',
+      },
+    },
+  },
+}

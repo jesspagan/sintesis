@@ -3,14 +3,22 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
   "scripts": {
+    "onyx:prepare": "node scripts/prepare-onyx.mjs",
+    "predev": "npm run onyx:prepare",
     "dev": "vite",
+    "prebuild": "npm run onyx:prepare",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run"
   },
   "dependencies": {
+    "@primer/primitives": "^11.10.0",
+    "@sintesis/onyx": "file:../gems/onyx",
     "react": "^19.2.8",
     "react-dom": "^19.2.8"
   },

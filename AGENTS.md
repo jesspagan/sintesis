@@ -24,6 +24,7 @@ Squash merge, title only (empty body — no `## Summary`/`## Test plan` boilerpl
 - [libraries-as-knowledge-institutions.md](research/libraries-as-knowledge-institutions.md) — library science for KB curation; consult when designing one
 - [omnichannel-design-systems.md](research/omnichannel-design-systems.md) — tokens, cases, governance for omnichannel design; consult when scoping
 - [dtcg-format-spec.md](research/dtcg-format-spec.md) — DTCG format spec: types, refs, resolver, tool support; consult when building token tooling
+- [extending-design-systems.md](research/extending-design-systems.md) — token-layer extensions of a base system; consult before starting a gem
 
 ## Bot conventions (sintesis-leaf)
 
