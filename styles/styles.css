@@ -111,9 +111,11 @@
     --leaf-color-orange: rgb(254, 113, 65);
     --leaf-typography-size: 12px;
 
+    --leaf-color-content: var(--leaf-color-black);
     --leaf-color-content-on-brand: var(--leaf-color-black);
     --leaf-color-control-brand-rest: var(--leaf-color-orange);
     --leaf-color-control-brand-hover: var(--leaf-color-orange);
+    --leaf-color-control-brand-active: var(--leaf-color-orange);
     --leaf-color-control-brand-secondary: var(--leaf-color-lilac);
     --leaf-control-spacing: 20px 32px;
   }
