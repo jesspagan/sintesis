@@ -63,6 +63,8 @@ jobs:
           # Commit as the app's bot user (numeric user ID, not client/installation ID).
           bot_name: "sintesis-leaf[bot]"
           bot_id: "364524095"
+          # Default is `claude/`; match the repo's type/description convention.
+          branch_prefix: "feat/"
           claude_args: |
             --model claude-opus-5-5
             --max-turns 30
