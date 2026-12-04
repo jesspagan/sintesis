@@ -103,9 +103,11 @@ jobs:
       github.event.pull_request.head.repo.full_name == github.repository &&
       (github.event.pull_request.user.login == 'jesspagan' ||
        github.event.pull_request.user.login == 'sintesis-leaf[bot]')
-    # Same group as `leaf`, so a steward run and a mention run never overlap.
+    # Its own group: GitHub keeps one pending job per group, so sharing `leaf`'s
+    # would let a Copilot review replace a queued owner request. A replaced
+    # steward run loses nothing: the next one reads every open thread.
     concurrency:
-      group: sintesis-leaf-${{ github.event.pull_request.number }}
+      group: sintesis-leaf-steward-${{ github.event.pull_request.number }}
       cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 60
