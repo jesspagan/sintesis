@@ -1,6 +1,6 @@
-@layer tokens, reset, base, components;
+@layer defaults, tokens, reset, base, components;
 
-@layer base {
+@layer defaults {
   :root {
     --leaf-color-delta-primary: #e01933;
     --leaf-color-delta-secondary: #011e3c;

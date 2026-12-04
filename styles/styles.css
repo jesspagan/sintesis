@@ -131,6 +131,10 @@
 @layer base {
   :root {
     background: var(--leaf-color-surface);
+  }
+
+  :root,
+  :root * {
     font-family: var(--leaf-typography-family);
   }
 }
@@ -184,6 +188,9 @@
   }
 
   button > span {
+    color: inherit;
+    position: relative;
+    z-index: 1;
   }
 
   button::before {
