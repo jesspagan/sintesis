@@ -30,6 +30,6 @@ Squash merge, title only (empty body — no `## Summary`/`## Test plan` boilerpl
 
 The `sintesis-leaf[bot]` GitHub App runs Claude Code from [`.github/workflows/sintesis-leaf.yml`](.github/workflows/sintesis-leaf.yml) when the owner mentions `@sintesis-leaf` or adds the `sintesis-leaf` label. Local and cloud agents follow the same rules:
 
-- Never commit to `main`; branch as `type/description` (`feat/`, `fix/`, `chore/`…) and open a PR.
+- Never commit to `main`; branch as `type/description` (`feat/`, `fix/`, `chore/`…) and open a PR. Exception: branches the bot creates from issues use the `leafy/` prefix.
 - Batch review-comment fixes into one commit, per the PR section above.
 - Leave merging to the owner.
