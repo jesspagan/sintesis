@@ -66,4 +66,25 @@ jobs:
           claude_args: |
             --model claude-opus-5-5
             --max-turns 30
+            --append-system-prompt-file .github/sintesis-leaf/persona.md
             --allowedTools "Bash(git:*),Bash(gh:*),Bash(npm:*),Bash(npx:*),Edit,Write,Read,Glob,Grep"
+
+      # The action hardcodes "Claude" in the tracking comment's first line;
+      # rewrite only that line so comments are signed by leafy.
+      - name: Sign tracking comment as leafy
+        if: always() && steps.app-token.outputs.token != ''
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          NUMBER: ${{ github.event.issue.number || github.event.pull_request.number }}
+        run: |
+          for endpoint in issues pulls; do
+            gh api --paginate "repos/$GITHUB_REPOSITORY/$endpoint/$NUMBER/comments" \
+              --jq '.[] | select(.user.login == "sintesis-leaf[bot]")
+                    | select(.body | split("\n")[0] | test("^\\*\\*Claude (finished|encountered)|Claude Code is working"))
+                    | .id' 2>/dev/null |
+            while read -r id; do
+              gh api "repos/$GITHUB_REPOSITORY/$endpoint/comments/$id" --jq .body > body.md
+              sed -i -E '1s/^\*\*Claude (finished|encountered)/**leafy \1/; 1s/Claude Code is working/leafy is working/' body.md
+              gh api -X PATCH "repos/$GITHUB_REPOSITORY/$endpoint/comments/$id" -F body=@body.md > /dev/null
+            done || true
+          done

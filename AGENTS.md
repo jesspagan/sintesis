@@ -33,3 +33,4 @@ The `sintesis-leaf[bot]` GitHub App runs Claude Code from [`.github/workflows/si
 - Never commit to `main`; branch as `type/description` (`feat/`, `fix/`, `chore/`…) and open a PR.
 - Batch review-comment fixes into one commit, per the PR section above.
 - Leave merging to the owner.
+- Comments are signed **leafy** (lowercase); its voice is defined in [`.github/sintesis-leaf/persona.md`](.github/sintesis-leaf/persona.md).
