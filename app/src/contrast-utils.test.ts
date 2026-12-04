@@ -7,13 +7,19 @@ describe('contrastRatio', () => {
   });
 
   it('composites a translucent foreground over the background', () => {
-    // Alpha 0x80 is 128/255, so black over white blends to 255 × 127/255 = 127 per channel
+    // Alpha 0x80 is 128/255, so black over white blends to 255 × 127/255 = 127 per channel exactly
     expect(contrastRatio('#00000080', '#ffffff')).toBeCloseTo(contrastRatio('#7f7f7f', '#ffffff'));
   });
 
   it('composites a translucent background over the backdrop before measuring', () => {
     // The same blend as above, now as the surface under white text
     expect(contrastRatio('#ffffff', '#00000080', '#ffffff')).toBeCloseTo(contrastRatio('#ffffff', '#7f7f7f'));
+  });
+
+  it('keeps composited channels fractional instead of rounding them', () => {
+    // #77777780 over #767676 blends to 118.502 per channel: 4.51:1 under white text, a pass.
+    // Rounding that to 119 first would report 4.48:1 and fail a 4.5:1 gate.
+    expect(contrastRatio('#ffffff', '#77777780', '#767676')).toBeGreaterThanOrEqual(4.5);
   });
 
   it('needs a backdrop for a translucent background', () => {

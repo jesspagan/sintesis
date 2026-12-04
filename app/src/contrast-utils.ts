@@ -48,9 +48,12 @@ function hexToRgba(hex: string): Rgba {
   return [(value >> 16) & 255, (value >> 8) & 255, value & 255, alpha]
 }
 
-/** Alpha-composites a (possibly translucent) color over an opaque one, per CSS source-over. */
+/**
+ * Alpha-composites a (possibly translucent) color over an opaque one, per CSS source-over.
+ * Channels stay fractional: rounding to 8 bits first can fail a pair that truly passes.
+ */
 function composite([r, g, b, alpha]: Rgba, [br, bg, bb]: Rgba): Rgba {
-  const blend = (top: number, bottom: number) => Math.round(top * alpha + bottom * (1 - alpha))
+  const blend = (top: number, bottom: number) => top * alpha + bottom * (1 - alpha)
   return [blend(r, br), blend(g, bg), blend(b, bb), 1]
 }
 
