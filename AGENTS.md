@@ -24,3 +24,11 @@ Squash merge, title only (empty body — no `## Summary`/`## Test plan` boilerpl
 - [libraries-as-knowledge-institutions.md](research/libraries-as-knowledge-institutions.md) — library science for KB curation; consult when designing one
 - [omnichannel-design-systems.md](research/omnichannel-design-systems.md) — tokens, cases, governance for omnichannel design; consult when scoping
 - [dtcg-format-spec.md](research/dtcg-format-spec.md) — DTCG format spec: types, refs, resolver, tool support; consult when building token tooling
+
+## Bot conventions (sintesis-leaf)
+
+The `sintesis-leaf[bot]` GitHub App runs Claude Code from [`.github/workflows/sintesis-leaf.yml`](.github/workflows/sintesis-leaf.yml) when the owner mentions `@sintesis-leaf` or adds the `sintesis-leaf` label. Local and cloud agents follow the same rules:
+
+- Never commit to `main`; branch as `type/description` (`feat/`, `fix/`, `chore/`…) and open a PR.
+- Batch review-comment fixes into one commit, per the PR section above.
+- Leave merging to the owner.
