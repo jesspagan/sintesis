@@ -24,6 +24,8 @@ Act only on threads that are unresolved, not outdated, and whose first comment i
 
 Make every fix, then push a single commit to the PR's branch with the message `fix: address Copilot review (round ROUND)`. Never commit to `main`. Skip this step if nothing was fixed.
 
+An owner-requested leafy run may push to the same branch while you work. Before pushing, run `git pull --rebase origin BRANCH`. If the rebase conflicts, run `git rebase --abort`, push nothing, and in each thread you meant to fix, reply that a concurrent change got in the way and the owner should re-run you. If the push is rejected as non-fast-forward, pull with rebase and push once more.
+
 ## 4. Reply in every thread
 
 Reply to the thread's first comment with 1–2 plain sentences:

@@ -105,7 +105,8 @@ jobs:
        github.event.pull_request.user.login == 'sintesis-leaf[bot]')
     # Its own group: GitHub keeps one pending job per group, so sharing `leaf`'s
     # would let a Copilot review replace a queued owner request. A replaced
-    # steward run loses nothing: the next one reads every open thread.
+    # steward run loses nothing: the next one reads every open thread. It may run
+    # alongside `leaf`, so steward.md has it rebase onto the branch before pushing.
     concurrency:
       group: sintesis-leaf-steward-${{ github.event.pull_request.number }}
       cancel-in-progress: false
