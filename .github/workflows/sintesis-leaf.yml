@@ -172,9 +172,10 @@ jobs:
           github_token: ${{ steps.app-token.outputs.token }}
           bot_name: "sintesis-leaf[bot]"
           bot_id: "364524095"
-          # The action rejects bot-triggered runs unless the bot is allowed;
-          # every steward run is triggered by Copilot's review.
-          allowed_bots: "copilot-pull-request-reviewer"
+          # The action rejects bot-triggered runs unless the bot is allowed.
+          # Copilot's reviews run with the Actions actor `Copilot`, not the
+          # review author's login.
+          allowed_bots: "Copilot"
           prompt: |
             Follow the steward instructions in your system prompt for
             ${{ github.repository }} PR #${{ github.event.pull_request.number }}
