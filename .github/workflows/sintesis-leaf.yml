@@ -98,10 +98,13 @@ jobs:
           done
 
   # Address Copilot's review on the owner's or leafy's PRs: fix, reply, resolve.
+  # The event payload names Copilot's review author `Copilot`; only the REST
+  # reviews list shows `copilot-pull-request-reviewer[bot]`. Accept both.
   steward:
     if: |
       github.event_name == 'pull_request_review' &&
-      github.event.review.user.login == 'copilot-pull-request-reviewer[bot]' &&
+      (github.event.review.user.login == 'Copilot' ||
+       github.event.review.user.login == 'copilot-pull-request-reviewer[bot]') &&
       github.event.pull_request.head.repo.full_name == github.repository &&
       (github.event.pull_request.user.login == 'jesspagan' ||
        github.event.pull_request.user.login == 'sintesis-leaf[bot]')
