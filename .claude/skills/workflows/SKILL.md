@@ -13,7 +13,7 @@ These are lessons from leafy's workflow PRs (#17–#21). Each one cost a review 
 ## Copilot facts
 
 - Copilot's login differs by surface:
-  - `review.user.login`: `copilot-pull-request-reviewer[bot]`
+  - event payload `review.user.login`: `Copilot`. Gate on this, not on the REST reviews list's `copilot-pull-request-reviewer[bot]`
   - GraphQL author: `copilot-pull-request-reviewer`
   - REST inline comment user: `Copilot`
   - **Actions `github.actor`: `Copilot`**
@@ -28,7 +28,7 @@ These are lessons from leafy's workflow PRs (#17–#21). Each one cost a review 
 - **Gate:**
   - For owner-triggered jobs, check `github.actor`.
   - For bot-triggered jobs, check the PR author, because the actor is the bot.
-  - Always require `pull_request.head.repo.full_name == github.repository`, because fork PRs get no secrets.
+  - On events that carry a full `pull_request` payload (`pull_request*`, `pull_request_review*`), require `pull_request.head.repo.full_name == github.repository`, because fork PRs get no secrets. `issues` and `issue_comment` have no such payload, so never apply this check to them unconditionally.
 - **Concurrency:** GitHub keeps one pending job per group, and a newer job replaces it.
   - Put `concurrency` at job level, so events the `if:` rejects never queue.
   - Never share a group between a job a person requests and an automatic one.

@@ -6,6 +6,7 @@ Each entry gives the symptom, the fix, and where it happened. The live example i
 |---|---|---|---|
 | Review events run the PR's copy | A `steward` check showed up on #20 before it merged | Test workflow PRs in place | #20 checks |
 | Actions actor is `Copilot` | Copilot-triggered run rejected by claude-code-action | `allowed_bots: "Copilot"`. The reviewer login `copilot-pull-request-reviewer` was wrong | run 47426894994; `1d1b74a` |
+| Payload review author is `Copilot` | Steward job skipped even after the owner approved the run | Gate accepts `Copilot`. The `[bot]` login only appears in the REST reviews list | #22 run 47473653264; #23 |
 | Copilot runs need approval | Runs finish as `action_required` | Approve them in the Actions tab, or change the repository setting | #20, #21 runs |
 | One pending job per group | Copilot review replaced a queued owner request | Separate group for automatic jobs | `09a44d2`, #21 |
 | Separate groups can collide | Two jobs push to the same branch, and one push is rejected | Rebase before pushing; on conflict, push nothing | `8d05df1` (`steward.md`) |
