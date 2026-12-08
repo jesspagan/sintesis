@@ -1,0 +1,19 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Welcome" />
+
+# sintesis
+
+One Storybook for the sintesis design work. Each section in the sidebar is its own Storybook, composed here:
+
+- **@sintesis/ui**: the React component library in `packages/ui`.
+- **Onyx**: the monochrome token layer over GitHub Primer in `gems/onyx`. Its toolbar picks any of the 14 Primer themes and turns Onyx on or off.
+
+## Run it
+
+```sh
+pnpm storybook          # this Storybook on :6010, plus @sintesis/ui on :6006 and Onyx on :6007
+pnpm build-storybook    # all three into storybook/storybook-static/
+```
+
+Each section only loads while its Storybook is running. To work on one package alone, run `pnpm storybook:ui`, or `npm run storybook` in `gems/onyx`.

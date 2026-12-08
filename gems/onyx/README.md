@@ -9,7 +9,11 @@ It is built and checked against all 14 Primer color themes (light, dark, dark di
 ```sh
 npm install       # Node >= 22.18: build.ts runs without a compile step
 npm test          # builds dist/, then runs every check
+npm run storybook # builds dist/, then opens the specimens on :6007
+npm run test:storybook  # renders every story in Chromium and fails on axe violations
 ```
+
+The Storybook toolbar picks any of the 14 Primer themes and turns Onyx on or off. The repo root's `pnpm storybook` shows it beside `@sintesis/ui`.
 
 Load Primer's theme CSS, then Onyx's for the same theme. Both use Primer's selectors (`data-color-mode`, `data-light-theme`, `data-dark-theme`):
 
