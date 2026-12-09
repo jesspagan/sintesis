@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import blastRadius from '../dist/blast-radius.json'
-import type { ThemeName } from './themes.ts'
+import { toTheme, type ThemeName } from './themes.ts'
 
 type Resolved = Record<string, string>
 const onyxJson = import.meta.glob<Resolved>('/dist/json/*.json', {
@@ -65,7 +65,7 @@ const meta = {
   title: 'Onyx/Blast radius',
   loaders: [
     async ({ globals }) => {
-      const theme: ThemeName = globals.theme ?? 'light'
+      const theme = toTheme(globals.theme)
       const [primer, withOnyx] = await Promise.all([
         primerJson[`/dist/baseline/${theme}.json`](),
         onyxJson[`/dist/json/${theme}.json`](),

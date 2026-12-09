@@ -1,7 +1,7 @@
 import type { Decorator, Loader, Preview } from '@storybook/react-vite'
-import { useLayoutEffect, type ReactNode } from 'react'
-import blastRadius from '../dist/blast-radius.json'
-import { themeAttributes, type ThemeName } from '../stories/themes.ts'
+import { useId, useLayoutEffect, type ReactNode } from 'react'
+import { useGlobals } from 'storybook/preview-api'
+import { themeAttributes, themes, toTheme, type ThemeName } from '../stories/themes.ts'
 import '../stories/specimens.css'
 
 // Loaded per theme on demand, as in the app's /onyx.html demo: all 14 themes together run past 2 MB.
@@ -17,7 +17,7 @@ const onyxCss = import.meta.glob<string>('/dist/css/*.css', {
 
 /** Loads the toolbar theme's CSS before the story renders, so play functions and axe see the final page. */
 const loadTheme: Loader = async ({ globals }) => {
-  const theme: ThemeName = globals.theme ?? 'light'
+  const theme = toTheme(globals.theme)
   const [, css] = await Promise.all([
     primerCss[`/node_modules/@primer/primitives/dist/css/functional/themes/${theme}.css`](),
     onyxCss[`/dist/css/${theme}.css`](),
@@ -53,11 +53,59 @@ function ThemeFrame({
   )
 }
 
-const withTheme: Decorator = (Story, { globals, loaded }) => (
-  <ThemeFrame theme={loaded.theme} css={loaded.onyxCss} onyx={globals.onyx !== 'off'}>
-    <Story />
-  </ThemeFrame>
-)
+/**
+ * A composed Storybook (the repo root's) doesn't pass its toolbar globals to a ref, and doesn't show
+ * a ref's own toolbar items. There the frame's URL carries refId, so Onyx draws its controls in the
+ * canvas and sets its own globals.
+ */
+const composed = new URLSearchParams(window.location.search).has('refId')
+
+function ComposedControls({
+  theme,
+  onyx,
+  update,
+}: {
+  theme: ThemeName
+  onyx: boolean
+  update: (globals: Record<string, string>) => void
+}) {
+  const themeId = useId()
+  return (
+    <div className="composed-controls">
+      <label htmlFor={themeId}>Primer theme</label>
+      <select
+        id={themeId}
+        value={theme}
+        onChange={(event) => update({ theme: event.target.value })}
+      >
+        {themes.map((name) => (
+          <option key={name} value={name}>
+            {name}
+          </option>
+        ))}
+      </select>
+      <label>
+        <input
+          type="checkbox"
+          checked={onyx}
+          onChange={(event) => update({ onyx: event.target.checked ? 'on' : 'off' })}
+        />{' '}
+        Apply Onyx
+      </label>
+    </div>
+  )
+}
+
+const withTheme: Decorator = (Story, { globals, loaded }) => {
+  const [, updateGlobals] = useGlobals()
+  const onyx = globals.onyx !== 'off'
+  return (
+    <ThemeFrame theme={loaded.theme} css={loaded.onyxCss} onyx={onyx}>
+      {composed && <ComposedControls theme={loaded.theme} onyx={onyx} update={updateGlobals} />}
+      <Story />
+    </ThemeFrame>
+  )
+}
 
 const preview: Preview = {
   loaders: [loadTheme],
@@ -69,7 +117,7 @@ const preview: Preview = {
       toolbar: {
         title: 'Theme',
         icon: 'paintbrush',
-        items: Object.keys(blastRadius),
+        items: themes,
         dynamicTitle: true,
       },
     },

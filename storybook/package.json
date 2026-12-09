@@ -5,7 +5,8 @@
   "type": "module",
   "description": "The sintesis Storybook: composes the @sintesis/ui and Onyx Storybooks into one",
   "scripts": {
-    "dev": "concurrently -k -n ui,onyx,sintesis \"pnpm --filter @sintesis/ui storybook --no-open\" \"npm --prefix ../gems/onyx run storybook -- --no-open\" \"storybook dev -p 6010\"",
+    "dev": "concurrently -k -n ui,onyx,sintesis \"pnpm --filter @sintesis/ui storybook --no-open\" \"npm --prefix ../gems/onyx run storybook -- --no-open\" \"pnpm dev:root\"",
+    "dev:root": "wait-on -t 180000 http-get://localhost:6006/index.json http-get://localhost:6007/index.json && storybook dev -p 6010",
     "build": "storybook build -o storybook-static && pnpm --filter @sintesis/ui build-storybook -o ../../storybook/storybook-static/ui && npm --prefix ../gems/onyx run build-storybook -- -o ../../storybook/storybook-static/onyx"
   },
   "devDependencies": {
@@ -15,6 +16,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "storybook": "^11.0.3",
-    "vite": "^8.4.2"
+    "vite": "^8.4.2",
+    "wait-on": "^9.5.1"
   }
 }

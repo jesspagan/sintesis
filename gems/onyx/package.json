@@ -19,6 +19,7 @@
   "scripts": {
     "build": "node build.ts",
     "test": "npm run build && vitest run --project unit",
+    "pretypecheck": "npm run build --silent",
     "typecheck": "tsc && tsc -p tsconfig.stories.json",
     "test:storybook": "npm run build && vitest run --project storybook",
     "prestorybook": "npm run build --silent",

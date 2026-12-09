@@ -174,3 +174,23 @@
   border: 1px solid var(--borderColor-default);
   border-radius: 4px;
 }
+
+/* Shown only inside a composed Storybook, which can't reach Onyx's toolbar */
+.composed-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--borderColor-default);
+}
+
+.composed-controls select {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--control-borderColor-rest);
+  border-radius: 6px;
+  background: var(--control-bgColor-rest);
+  color: var(--fgColor-default);
+  font: inherit;
+}
