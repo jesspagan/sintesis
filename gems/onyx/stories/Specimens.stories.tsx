@@ -74,8 +74,13 @@ export const OutlineButton: Story = {
     </button>
   ),
   play: async ({ canvas }) => {
-    await userEvent.tab()
-    await expect(canvas.getByRole('button')).toHaveFocus()
+    // Tab, not focus(), so :focus-visible draws the ring. In the root Storybook the in-canvas
+    // controls come first, so keep tabbing until the button has focus.
+    const button = canvas.getByRole('button', { name: 'Focus me (Tab)' })
+    for (let presses = 0; presses < 5 && document.activeElement !== button; presses++) {
+      await userEvent.tab()
+    }
+    await expect(button).toHaveFocus()
   },
 }
 
