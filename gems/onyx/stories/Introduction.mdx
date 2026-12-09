@@ -1,0 +1,30 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Onyx/Introduction" />
+
+# Onyx
+
+A token-layer extension of [GitHub Primer](https://primer.style/primitives): **Primer in monochrome, where the accent is ink.** Links, focus rings, checked controls, selection, progress bars and outline buttons go from Primer's blue to black in light themes and near-white in dark themes. Onyx also adds a few `onyx.*` tokens for a deep-black "stone" surface.
+
+Use the toolbar to pick any of the 14 Primer themes and to turn Onyx on or off.
+
+## Use it
+
+Load Primer's theme CSS, then Onyx's for the same theme. Both use Primer's selectors (`data-color-mode`, `data-light-theme`, `data-dark-theme`):
+
+```css
+@import '@primer/primitives/dist/css/functional/themes/light.css';
+@import '@sintesis/onyx/css/light.css';
+```
+
+## Rules for Onyx tokens
+
+- **Alias Primer's semantic tokens, not raw colors.** `fgColor.accent: {fgColor.default}` picks up Primer's own value in every theme.
+- **An override replaces Primer's token whole.** Any per-theme value has to be restated.
+- **Fallbacks group the keys.** One `dark` key covers all seven dark themes; light high-contrast themes need their own keys.
+
+## Known gaps
+
+- **Links rely on underlines.** Links are the same color as body text, so any UI using Onyx must underline them (WCAG 1.4.1).
+- **Focus rings on emphasis fills.** The ring matches `bgColor.accent.emphasis` in light themes, so on an ink-filled control it's only visible beside the control.
+- **Stone in dark themes.** The surface is nearly the page color, so only its vein border sets it apart.
