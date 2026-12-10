@@ -4,7 +4,7 @@ title: Generative Identity on the Web — Rule-Based Brand Systems, Fixed Cores,
 subjects: design-system testing
 type: research-note
 created: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-10
 abstract: Five-angle temporal validity matrix investigation into generative (dynamic, flexible) brand identities, from Gerstner's Designing Programmes to browser-native implementation. The durable pattern across 60 years and every medium is a fixed recognisable core plus deterministic, parameterised variation; identities that varied the core (MIT Media Lab 2011) or relied on unchecked randomness failed. As of 2026 most of the needed CSS (container queries, trig and stepped math, @property, container style queries, scroll-driven animation) is Baseline in all engines, while random(), if(), @function and sibling-index() remain engine-specific enhancements.
 ---
 
@@ -32,7 +32,7 @@ For a token system like Onyx, the consequence is concrete. The brand invariant b
 **Algorithmic marks anchored by structure.**
 - MIT Media Lab (2011, Richard The with E Roon Kang): the identity generated more than 40,000 permutations from a spotlight pattern.
 - Pentagram's 2014 redesign (Michael Bierut, Aron Fay) [kept that flexibility but combined it with the simplicity](https://www.itsnicethat.com/articles/pentagram-mit) of Muriel Cooper's 1962 MIT Press mark. The result is one monogram plus group glyphs, all on a shared 7×7 grid.
-- Casa da Música (Sagmeister, with Matthias Ernstberger, Ralph Ammer and Quentin Walesch) has no generator at all. [The building is the logo](https://sagmeister.com/work/casa-da-musica/), and it "transforms itself like a chameleon" across applications, showing different facets depending on the music.
+- Casa da Música (Sagmeister, with Matthias Ernstberger, Ralph Ammer and Quentin Walesch) derives its logo geometry from the building's faceted form: [the building is the logo](https://sagmeister.com/work/casa-da-musica/). Custom [logo-generator software](https://www.moma.org/collection/works/145254) (2007, now in MoMA's collection) produced the variants, for example by colouring the facets from images of the performers or the music. The mark "transforms itself like a chameleon" across applications.
 
 **Durable web layer.**
 - Custom properties carry rules into every component: redefining a value at the root re-themes the whole system.
@@ -81,12 +81,12 @@ For a token system like Onyx, the consequence is concrete. The brand invariant b
 - Scroll-driven animations became Baseline with Firefox 159 in October 2026.
 - Typed arithmetic lets a container width be divided into a unitless ratio, which can then drive font axes or angles: a direct mapping from available space to brand parameters ([web.dev, Oct 2026](https://web.dev/blog/web-platform-10-2026)).
 - Anchor positioning (January 2026) and same-document view transitions (October 2025) are also Baseline.
+- [`shape()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/basic-shape/shape) is Baseline 2026, newly available since February 2026 (Chrome 135, Safari 18.4, Firefox 148). It gives responsive, path-like geometry for `clip-path` and `offset-path` using CSS units and math.
 
 **Wave 3 (progressive enhancement only):**
 - [`sibling-index()`/`sibling-count()`](https://web-platform-dx.github.io/web-features-explorer/features/sibling-count/) are in Chrome 138 and Safari 26.2.
 - [`if()`](https://developer.chrome.com/blog/if-article) is in Chrome 137+.
 - [`corner-shape`/`superellipse()`](https://developer.chrome.com/blog/implementing-corner-shape) are in Chrome.
-- `shape()` is in Chromium and is an Interop 2026 focus area.
 
 **Real-world examples are thin.**
 - [Ahmad Shadeed's 2024 redesign](https://ishadeed.com/article/redesign-2024/) uses a container-query logo.
@@ -97,8 +97,8 @@ None of these document a full CSS-native generative system.
 
 ## Angle E — Emerging Trajectory
 
-- **Interop 2026 — committed roadmap, high confidence.** [Interop 2026](https://web.dev/blog/interop-2026) (Feb 12, 2026) has every engine converging on container style queries, scroll-driven animations, cross-document view transitions, advanced `attr()`, `shape()`, `contrast-color()` and anchor positioning. Two of these matter most here: `attr()` lets content carry parameters such as `data-seed` into CSS, and `contrast-color()` gives generated colour a native accessibility guardrail.
-- **`random()` / `random-item()` — shipping unevenly, medium confidence.** WebKit [introduced it](https://webkit.org/blog/17285/rolling-the-dice-with-css-random) in Safari Technology Preview in August 2025. [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/random) marks it "Baseline 2026, parts varying". The sharing keywords were renamed after launch, and no seed tied to content is specified.
+- **Interop 2026 — committed roadmap, high confidence.** [Interop 2026](https://web.dev/blog/interop-2026) (Feb 12, 2026) has every engine converging on container style queries, scroll-driven animations, cross-document view transitions, advanced `attr()`, `shape()`, `contrast-color()` and anchor positioning. Two of these matter most here: `attr()` lets content carry parameters such as `data-seed` into CSS, and `contrast-color()` gives generated colour a native black-or-white text choice (it does not enforce a contrast target).
+- **`random()` / `random-item()` — shipping unevenly, medium confidence.** WebKit [introduced it](https://webkit.org/blog/17285/rolling-the-dice-with-css-random) in Safari Technology Preview in August 2025. [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/random) marks it "Baseline 2026, parts varying". The sharing keywords were renamed after launch. The spec now has `fixed <number>`, an explicit base in [0, 1), so a content-derived seed can be supplied, but engine support still varies.
 - **`@function` — Chromium-committed; mixins are a proposal.** Custom functions shipped in [Chrome 139](https://developer.chrome.com/blog/new-in-chrome-139). Gecko and WebKit had given no signal at intent-to-ship. Brand formulas such as a type ramp or a geometry rule could become named CSS functions.
 - **Gap decorations and Grid Lanes — Chromium and Safari respectively; roadmap elsewhere.** [Gap decorations](https://developer.chrome.com/blog/gap-decorations-stable) (Chrome 149) give native rule-line systems, in the Swiss/Gerstner tradition. [Grid Lanes](https://webkit.org/blog/17660/introducing-css-grid-lanes/) (masonry) shipped in Safari 26.4, with Chrome behind a flag.
 - **DTCG 2025.10 — stable, high confidence.** The [Design Tokens Format Module](https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/) gives portable tokens plus a Resolver module. It has no native range or constraint type, so parameter ranges would have to live in `$extensions`.
@@ -110,8 +110,8 @@ None of these document a full CSS-native generative system.
 - **The fixed core plus generated variation is the durable shape, and varying the core fails.** Confirmed by A (van Nes, MTV, Pentagram's MIT redesign, Chantelle's paired typeface), C (MIT 2011's retirement, Melbourne's "M", Burmann's essential/non-essential split) and E (Superside on AI kits).
 - **Fluid sizing must keep a relative (em/rem) term to respect user zoom.** Confirmed by A and B through the same web.dev source, and agreeing with C's WCAG findings.
 - **Native CSS replaced JS for space-aware typography and layout.** Confirmed by B (FitText archived, CQ polyfill in maintenance), C (fitty's reflow cost) and D (container units Baseline).
-- **Generative output needs determinism to be testable.** Confirmed by C (VRT vendors, Happo's CSSWG post) and E (no seed specified for `random()`).
-- **`contrast-color()` and solving against a contrast target are the answer to generated-colour risk.** Confirmed by C (OKLCH can't predict contrast) and D/E (`contrast-color()` in Interop 2026).
+- **Generative output needs determinism to be testable.** Confirmed by C (VRT vendors, Happo's CSSWG post) and E (`random()` can be seeded only through `fixed <number>`, which remains unevenly supported).
+- **Solving and validating against a contrast target is the answer to generated-colour risk; `contrast-color()` is a limited native aid that only picks black or white text.** Confirmed by C (OKLCH can't predict contrast) and D/E (`contrast-color()` in Interop 2026).
 
 ### Contradictions
 - **`random()` browser status.** A web.dev roundup consulted for D reports Chrome 156 stable, yet elsewhere in the same post calls it Chrome-only. E reports WebKit STP first, MDN "Baseline 2026, parts varying", and caniuse still showing Chrome unsupported. This is unresolved; treat `random()` as unreliable in any given engine until caniuse and MDN agree.
@@ -120,7 +120,7 @@ None of these document a full CSS-native generative system.
 - **Credit for the MIT 2011 identity.** It is variously credited to Richard The, to The with E Roon Kang, and to the studio TheGreenEyl. These are compatible (The co-founded TheGreenEyl), but the sources name it differently.
 
 ### Gaps
-- Angles A and C were largely built from search snippets. Key claims were spot-checked against full pages (web.dev fluid type, It's Nice That, Sagmeister, Gizmodo, the CSSWG archive, WCAG 2.3.3), but vendor claims remain unverified, such as Monotype's 70–85% file-size saving.
+- **Several claims rest on secondary or vendor sources rather than primary ones**, for example the FRoSTA case (via a publication abstract), Melbourne (via City Nation Place) and variable-font performance (via LogRocket). Browser-version figures come from web.dev roundups and MDN as of December 2026.
 - **Real-world CSS-native generative identities are barely documented.** D found studio case studies but no engineering write-ups. The practice is ahead of its documentation, or rarer than the discourse suggests.
 - **No source addresses variable-font legibility or accessibility in brand use.**
 - **"Fluid" and "living" identity is not yet a named practice** in web-engineering writing (E).
@@ -130,17 +130,17 @@ None of these document a full CSS-native generative system.
 ### Inter-Angle Connections
 - **B → D.** The retirement of FitText, the CQ polyfill and runtime CSS-in-JS is exactly what container units, `@property` and build-time custom properties made possible. The same parameters now live in platform CSS.
 - **B → E.** Houdini Paint's stall is why the trajectory runs through standard CSS functions (`shape()`, `corner-shape`, trig, `@function`) rather than worklets. Don't build on Paint worklets.
-- **C → E.** The determinism failure (C) is driving the spec work on seeded `random()` (E). Until a seed is specified, a seed derived from content and passed through custom properties or `attr()` is the safe pattern.
+- **C → E.** The determinism failure (C) is driving the spec work on seeded `random()` (E). The safe pattern is a seed derived from content, normalised to [0, 1) and passed as a custom property (or through `attr()`), consumed as `random(fixed var(--seed), 0, 1)` where supported, with a deterministic fallback behind `@supports` that uses `--seed` directly in `calc()`.
 - **A ↔ C.** Pentagram's MIT redesign is both the established pattern (A) and the correction of a failure (C). The generator survived; the open-ended core did not.
-- **C → D/E.** Generated-colour contrast risk (C) is answered natively by `contrast-color()` (Interop 2026), which turns a review step into a platform constraint.
+- **C → D/E.** For generated-colour contrast risk (C), `contrast-color()` (Interop 2026) helps pick black or white text for a generated background, but it does not enforce a target (against `#777777` the best result is about 4.69:1, so a 7:1 target fails). Explicit contrast validation remains necessary.
 
 ## Implications for sintesis
 
 1. **Declare Onyx's fixed core as "the accent is ink" and vary only geometry, composition and type.** Van Nes's rule (A) and MIT's failure (C) both say one component must stay fixed. Onyx already defines its brand as a monochrome accent, and `gems/onyx/onyx-invariants.test.ts` already enforces that every accent-role token is neutral. Extend that test file so any generative token, whatever its parameter values, still keeps accent roles neutral.
 2. **Put generative parameters in `gems/onyx/tokens/*.json5` as DTCG tokens with a declared range in `$extensions`**, for example `{ "$value": 0.5, "$extensions": { "org.sintesis.range": [0, 1] } }`. DTCG 2025.10 has no range type (E). Have `gems/onyx/build.ts` emit them as `@property`-registered custom properties (Baseline 2024, D) so they are typed and animatable.
-3. **Make generated output deterministic.** Derive variation from a seed computed from content (a hash of the slug or title, set as `--seed` on the component) or from container size. Never use `Math.random()` or unseeded `random()`. Otherwise `npm run test:storybook` and any visual snapshots go flaky (C). Add a Storybook story per seed value so each variant is a fixed specimen.
-4. **Sample each parameter range in the contrast checks.** For every generated colour pair, add entries to `gems/onyx/contrast-manifest.yaml` that test the range endpoints and midpoint across all 14 themes, not just one value. Generated colour can't be assumed to pass (C). Use `contrast-color()` at runtime only as progressive enhancement until Interop 2026 lands everywhere.
-5. **Set the Baseline floor.** Use freely: container size queries and units, trig, `round()`/`mod()`, `@property`, container style queries and `text-wrap`. Gate behind `@supports` with a static fallback: `sibling-index()`, `random()`, `if()`, `@function`, `corner-shape` and `shape()`. Do not use Houdini Paint worklets (B).
+3. **Make generated output deterministic.** Derive variation from a seed computed from content (a hash of the slug or title, set as `--seed` on the component) or from container size. Never use `Math.random()` or unseeded `random()`; the seeded form is `random(fixed var(--seed), ...)`. Otherwise `npm run test:storybook` and any visual snapshots go flaky (C). Add a Storybook story per seed value so each variant is a fixed specimen.
+4. **Sample each parameter range in the contrast checks.** For every generated colour pair, add entries to `gems/onyx/contrast-manifest.yaml` that test the range endpoints and midpoint across all 14 themes, not just one value. Generated colour can't be assumed to pass (C). Use `contrast-color()` at runtime only as progressive enhancement until Interop 2026 lands everywhere, and note that it only chooses black or white.
+5. **Set the Baseline floor.** Use freely: container size queries and units, trig, `round()`/`mod()`, `@property`, container style queries, `text-wrap` and `shape()` (with a static fallback if older browsers are targeted). Gate behind `@supports` with a static fallback: `sibling-index()`, `random()`, `if()`, `@function` and `corner-shape`. Do not use Houdini Paint worklets (B).
 6. **Use em-bounded fluid type**, `clamp(<n>em, <px> + <small>vw|cqi, <m>em)` with max < 2.5× min, per web.dev (A). Never use pure `vw` or `cqi` font sizes.
 7. **Wrap all ambient or scroll-driven brand motion in `@media (prefers-reduced-motion: no-preference)`** and add an axe- or story-level check that the reduced-motion variant renders a static composition (WCAG 2.3.3, C).
 
@@ -151,6 +151,7 @@ None of these document a full CSS-native generative system.
 - [Dynamic Identities — BIS Publishers (Issuu)](https://www.issuu.com/bis_publishers/docs/dynamic_identities)
 - [Pentagram's MIT Media Lab identity — It's Nice That](https://www.itsnicethat.com/articles/pentagram-mit)
 - [Casa da Música — Sagmeister](https://sagmeister.com/work/casa-da-musica/)
+- [Casa da Musica Identity, Logo Generator — MoMA](https://www.moma.org/collection/works/145254)
 - [Baseline in action: fluid type — web.dev](https://web.dev/articles/baseline-in-action-fluid-type)
 - [First variable font logo — MyFonts](https://myfonts.com/a/font/content/fontsmith-and-vbat-create-the-worlds-first-variable-font-logo)
 - [Chantelle Pulp logo — Creative Boom](https://www.creativeboom.com/inspiration/why-chantelle-pulps-new-logo-is-a-literal-embodiment-of-its-brand-values/)
@@ -189,6 +190,8 @@ None of these document a full CSS-native generative system.
 - [Interop 2026 — web.dev](https://web.dev/blog/interop-2026)
 - [Rolling the dice with CSS random() — WebKit](https://webkit.org/blog/17285/rolling-the-dice-with-css-random)
 - [random() — MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/random)
+- [shape() — MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/basic-shape/shape)
+- [contrast-color() — MDN](https://developer.mozilla.org/docs/Web/CSS/Reference/Values/color_value/contrast-color)
 - [New in Chrome 139 — Chrome for Developers](https://developer.chrome.com/blog/new-in-chrome-139)
 - [Gap decorations stable — Chrome for Developers](https://developer.chrome.com/blog/gap-decorations-stable)
 - [Introducing CSS Grid Lanes — WebKit](https://webkit.org/blog/17660/introducing-css-grid-lanes/)
