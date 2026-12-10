@@ -5,7 +5,7 @@ subjects: design-system testing
 type: research-note
 created: 2026-12-08
 updated: 2026-12-10
-abstract: Five-angle temporal validity matrix investigation into generative (dynamic, flexible) brand identities, from Gerstner's Designing Programmes to browser-native implementation. The durable pattern across 60 years and every medium is a fixed recognisable core plus deterministic, parameterised variation; identities that varied the core (MIT Media Lab 2011) or relied on unchecked randomness failed. As of 2026 most of the needed CSS (container queries, trig and stepped math, @property, container style queries, scroll-driven animation) is Baseline in all engines, while random(), if(), @function and sibling-index() remain engine-specific enhancements.
+abstract: Five-angle temporal validity matrix investigation into generative (dynamic, flexible) brand identities, from Gerstner's Designing Programmes to browser-native implementation. The durable pattern across 60 years and every medium is a fixed recognisable core plus deterministic, parameterised variation; identities without a fixed core or relying on unchecked randomness struggled (MIT Media Lab 2011 was retired after failing to distinguish its research groups, a failure read here as a missing fixed core). As of 2026 most of the needed CSS (container queries, trig and stepped math, @property, container style queries, scroll-driven animation) is Baseline in all engines, while random(), if(), @function and sibling-index() remain engine-specific enhancements.
 ---
 
 # Generative Identity on the Web — Rule-Based Brand Systems, Fixed Cores, and the CSS Primitives That Now Carry Them
@@ -16,7 +16,7 @@ abstract: Five-angle temporal validity matrix investigation into generative (dyn
 
 ## Summary
 
-A generative identity works when it defines a fixed, recognisable core and generates everything else from rules applied to inputs such as content, available space or a stable seed. It fails when the memorable part itself varies, or when "generative" is read as "random on every visit". The MIT Media Lab's 40,000-variant logo was retired after three years for exactly that reason. Its successor kept the grid and fixed one monogram. On the web, the cross-browser CSS for this arrived in three waves:
+A generative identity works when it defines a fixed, recognisable core and generates everything else from rules applied to inputs such as content, available space or a stable seed. It fails when the memorable part itself varies, or when "generative" is read as "random on every visit". The MIT Media Lab's 40,000-variant logo was retired after three years, reportedly because it failed to distinguish the lab's 23 groups. Its successor kept the grid and fixed one monogram, which this note reads as support for a fixed core. On the web, the cross-browser CSS for this arrived in three waves:
 - 2023–24: math and space awareness (trig functions, `round()`/`mod()`, container units, `@property`)
 - 2026: state awareness (container style queries in May, scroll-driven animations in October, typed arithmetic)
 - Still engine-specific: randomness, counting and conditionals (`random()`, `sibling-index()`, `if()`, `@function`), so they must sit on a deterministic Baseline fallback.
@@ -53,7 +53,7 @@ For a token system like Onyx, the consequence is concrete. The brand invariant b
 
 ## Angle C — Failed Approaches
 
-**An open-ended mark fails as a logo.** MIT's 2011 system was replaced in October 2014 "after an extraordinarily short run". According to [Gizmodo](https://gizmodo.com/why-mit-media-lab-scrapped-its-old-logo-after-just-thre-1651927638), it "didn't work very well to introduce Media Lab's 23 distinct groups to the rest of the world". Bierut called its any-variation-represents-the-lab property both "what made it work" and its "biggest challenge". The root cause is that the variation sat in the part people have to remember. Melbourne's 2009 identity (Landor) drew overwhelmingly negative public reaction. It is usually credited with surviving because a [fixed "M" outline held the flexible fills](https://www.citynationplace.com/what-melbournes-flexible-design-identity-shows-us-about-the-value-of-a-logo).
+**An open-ended mark fails as a logo.** MIT's 2011 system was replaced in October 2014 "after an extraordinarily short run". According to [Gizmodo](https://gizmodo.com/why-mit-media-lab-scrapped-its-old-logo-after-just-thre-1651927638), it "didn't work very well to introduce Media Lab's 23 distinct groups to the rest of the world". Bierut called its any-variation-represents-the-lab property both "what made it work" and its "biggest challenge". The reported problem was differentiation; reading it as the variation sitting in the part people have to remember is this note's interpretation, consistent with Pentagram's fix of one fixed monogram plus group glyphs. Melbourne's 2009 identity (Landor) drew overwhelmingly negative public reaction. It is usually credited with surviving because a [fixed "M" outline held the flexible fills](https://www.citynationplace.com/what-melbournes-flexible-design-identity-shows-us-about-the-value-of-a-logo).
 
 **Flex without a fixed core turns into drift.** Burmann et al. separate essential from non-essential identity components. In their FRoSTA case, radical change to the essential components led to [economic failure](https://researchers.mq.edu.au/en/publications/strategy-changes-flexibility-and-brand-management-a-case-study-ap/). [Creative Bloq's "fix and flex"](https://www.creativebloq.com/design/branding/why-you-need-to-adopt-a-fix-and-flex-approach-to-branding) makes the same warning.
 
@@ -64,7 +64,7 @@ For a token system like Onyx, the consequence is concrete. The brand invariant b
 - OKLCH generates palettes well but ["can't predict contrast"](https://uxdesign.cc/stop-using-oklch-lightness-for-your-color-scale-02025deca49d). Generated colours have to be solved against a contrast target, not assumed.
 
 **Performance anti-patterns.**
-- A variable font is larger than any single static weight and only wins against a full set of weights ([LogRocket](https://blog.logrocket.com/variable-fonts-is-the-performance-trade-off-worth-it)). Late font swaps cause CLS ([web.dev](https://web.dev/articles/font-best-practices)).
+- A variable font is usually larger than a single static weight, but can be smaller than even the few static styles a page commonly loads ([MDN](https://developer.mozilla.org/docs/Web/CSS/Guides/Fonts/Variable_fonts)). Compare the actual compressed, subsetted files the page needs rather than assuming either way ([LogRocket](https://blog.logrocket.com/variable-fonts-is-the-performance-trade-off-worth-it), MDN). Late font swaps cause CLS ([web.dev](https://web.dev/articles/font-best-practices)).
 - Canvas or WebGL heroes that keep painting off-screen waste power ([WebKit](https://webkit.org/blog/8970/how-web-content-can-affect-power-usage/)).
 - JS fitters force reflow. [fitty](https://www.npmjs.com/package/fitty) documents a performance penalty and debounces by 100 ms.
 
@@ -107,7 +107,7 @@ None of these document a full CSS-native generative system.
 ## Cross-Reference Notes
 
 ### High-Confidence Findings
-- **The fixed core plus generated variation is the durable shape, and varying the core fails.** Confirmed by A (van Nes, MTV, Pentagram's MIT redesign, Chantelle's paired typeface), C (MIT 2011's retirement, Melbourne's "M", Burmann's essential/non-essential split) and E (Superside on AI kits).
+- **The fixed core plus generated variation is the durable shape; identities without one struggle.** Confirmed by A (van Nes, MTV, Pentagram's MIT redesign, Chantelle's paired typeface), C (Melbourne's "M", Burmann's essential/non-essential split) and E (Superside on AI kits). MIT 2011's retirement (C) is consistent with this, though its reported cause was failing to distinguish the groups; the fixed-core reading is interpretation.
 - **Fluid sizing must keep a relative (em/rem) term to respect user zoom.** Confirmed by A and B through the same web.dev source, and agreeing with C's WCAG findings.
 - **Native CSS replaced JS for space-aware typography and layout.** Confirmed by B (FitText archived, CQ polyfill in maintenance), C (fitty's reflow cost) and D (container units Baseline).
 - **Generative output needs determinism to be testable.** Confirmed by C (VRT vendors, Happo's CSSWG post) and E (`random()` can be seeded only through `fixed <number>`, which remains unevenly supported).
@@ -120,7 +120,7 @@ None of these document a full CSS-native generative system.
 - **Credit for the MIT 2011 identity.** It is variously credited to Richard The, to The with E Roon Kang, and to the studio TheGreenEyl. These are compatible (The co-founded TheGreenEyl), but the sources name it differently.
 
 ### Gaps
-- **Several claims rest on secondary or vendor sources rather than primary ones**, for example the FRoSTA case (via a publication abstract), Melbourne (via City Nation Place) and variable-font performance (via LogRocket). Browser-version figures come from web.dev roundups and MDN as of December 2026.
+- **Several claims rest on secondary or vendor sources rather than primary ones**, for example the FRoSTA case (via a publication abstract), Melbourne (via City Nation Place) and variable-font performance (via LogRocket and MDN). Browser-version figures come from web.dev roundups and MDN as of December 2026.
 - **Real-world CSS-native generative identities are barely documented.** D found studio case studies but no engineering write-ups. The practice is ahead of its documentation, or rarer than the discourse suggests.
 - **No source addresses variable-font legibility or accessibility in brand use.**
 - **"Fluid" and "living" identity is not yet a named practice** in web-engineering writing (E).
@@ -131,13 +131,13 @@ None of these document a full CSS-native generative system.
 - **B → D.** The retirement of FitText, the CQ polyfill and runtime CSS-in-JS is exactly what container units, `@property` and build-time custom properties made possible. The same parameters now live in platform CSS.
 - **B → E.** Houdini Paint's stall is why the trajectory runs through standard CSS functions (`shape()`, `corner-shape`, trig, `@function`) rather than worklets. Don't build on Paint worklets.
 - **C → E.** The determinism failure (C) is driving the spec work on seeded `random()` (E). The safe pattern is a seed derived from content, normalised to [0, 1) and passed as a custom property (or through `attr()`), consumed as `random(fixed var(--seed), 0, 1)` where supported, with a deterministic fallback behind `@supports` that uses `--seed` directly in `calc()`.
-- **A ↔ C.** Pentagram's MIT redesign is both the established pattern (A) and the correction of a failure (C). The generator survived; the open-ended core did not.
+- **A ↔ C.** Pentagram's MIT redesign is both the established pattern (A) and the response to a failure (C). The generator survived and a fixed monogram was added; this note reads that as the missing fixed core, though the reported failure was differentiation.
 - **C → D/E.** For generated-colour contrast risk (C), `contrast-color()` (Interop 2026) helps pick black or white text for a generated background, but it does not enforce a target (against `#777777` the best result is about 4.69:1, so a 7:1 target fails). Explicit contrast validation remains necessary.
 
 ## Implications for sintesis
 
-1. **Declare Onyx's fixed core as "the accent is ink" and vary only geometry, composition and type.** Van Nes's rule (A) and MIT's failure (C) both say one component must stay fixed. Onyx already defines its brand as a monochrome accent, and `gems/onyx/onyx-invariants.test.ts` already enforces that every accent-role token is neutral. Extend that test file so any generative token, whatever its parameter values, still keeps accent roles neutral.
-2. **Put generative parameters in `gems/onyx/tokens/*.json5` as DTCG tokens with a declared range in `$extensions`**, for example `{ "$value": 0.5, "$extensions": { "org.sintesis.range": [0, 1] } }`. DTCG 2025.10 has no range type (E). Have `gems/onyx/build.ts` emit them as `@property`-registered custom properties (Baseline 2024, D) so they are typed and animatable.
+1. **Declare Onyx's fixed core as "the accent is ink" and vary only geometry, composition and type.** Van Nes's rule (A) says one component must stay fixed, and MIT's retirement and Pentagram's fixed-monogram fix (C), as interpreted here, are consistent with it. Onyx already defines its brand as a monochrome accent, and `gems/onyx/onyx-invariants.test.ts` already enforces that every accent-role token is neutral. Extend that test file so any generative token, whatever its parameter values, still keeps accent roles neutral.
+2. **Put generative parameters in `gems/onyx/tokens/*.json5` as DTCG tokens with a declared range in `$extensions`**, for example `{ "$type": "number", "$value": 0.5, "$extensions": { "org.sintesis.range": [0, 1] } }`. DTCG 2025.10 has no range type (E). Have `gems/onyx/build.ts` emit them as `@property`-registered custom properties (Baseline 2024, D) so they are typed and animatable.
 3. **Make generated output deterministic.** Derive variation from a seed computed from content (a hash of the slug or title, set as `--seed` on the component) or from container size. Never use `Math.random()` or unseeded `random()`; the seeded form is `random(fixed var(--seed), ...)`. Otherwise `npm run test:storybook` and any visual snapshots go flaky (C). Add a Storybook story per seed value so each variant is a fixed specimen.
 4. **Sample each parameter range in the contrast checks.** For every generated colour pair, add entries to `gems/onyx/contrast-manifest.yaml` that test the range endpoints and midpoint across all 14 themes, not just one value. Generated colour can't be assumed to pass (C). Use `contrast-color()` at runtime only as progressive enhancement until Interop 2026 lands everywhere, and note that it only chooses black or white.
 5. **Set the Baseline floor.** Use freely: container size queries and units, trig, `round()`/`mod()`, `@property`, container style queries, `text-wrap` and `shape()` (with a static fallback if older browsers are targeted). Gate behind `@supports` with a static fallback: `sibling-index()`, `random()`, `if()`, `@function` and `corner-shape`. Do not use Houdini Paint worklets (B).
@@ -172,6 +172,7 @@ None of these document a full CSS-native generative system.
 - [Understanding SC 2.3.3 Animation from Interactions — W3C](https://w3c.github.io/wcag/understanding/animation-from-interactions)
 - [Stop using OKLCH lightness for your color scale — UX Collective](https://uxdesign.cc/stop-using-oklch-lightness-for-your-color-scale-02025deca49d)
 - [Variable fonts: is the performance trade-off worth it? — LogRocket](https://blog.logrocket.com/variable-fonts-is-the-performance-trade-off-worth-it)
+- [Variable fonts guide — MDN](https://developer.mozilla.org/docs/Web/CSS/Guides/Fonts/Variable_fonts)
 - [Font best practices — web.dev](https://web.dev/articles/font-best-practices)
 - [How web content can affect power usage — WebKit](https://webkit.org/blog/8970/how-web-content-can-affect-power-usage/)
 - [fitty — npm](https://www.npmjs.com/package/fitty)
